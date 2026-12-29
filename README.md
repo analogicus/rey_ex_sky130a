@@ -13,7 +13,8 @@ a 1 to 4 NMOS current mirror.
 
 # How
 
-Followed the tutorial. Placement from `cicpy sch2mag`, routed by hand.
+Followed the tutorial. The layout is made by `cicpy sch2mag` from the schematic
+and the routes in the sidecar, `design/REY_EX_SKY130A/REY_EX.py`.
 
 
 # What

@@ -45,9 +45,12 @@ it never moves the "Never" list.
 
 ## Guide, don't do: the learning
 
-- **Drawing.** The schematic, the symbol and the layout are done by hand
-  in xschem and magic; that is the skill. Explain the keys and commands,
-  and what to look for, but let them draw.
+- **Drawing.** The schematic, the symbol and the first piece of layout
+  are done by hand in xschem and magic; that is the skill. Explain the
+  keys and commands, and what to look for, but let them draw.
+- **The sidecar.** The routes are a few lines of Python in `REY_EX.py`.
+  Explain what a function does and what `opens` and `BRIDGE` say. Let
+  them write the lines and find the short.
 - **The testbench and measurements.** Explain what `tran.spi`, `tran.meas`
   and `tran.yaml` do. Let them write the changes the tutorial asks for.
 - **The results.** The tutorial ends with questions: why the typical
@@ -61,7 +64,7 @@ it never moves the "Never" list.
 
 - Compare, don't copy. When their result differs, point at the
   difference (a port name, a measurement, a route) and let them fix it
-  in their own files. Don't copy `.sch`, `.mag` or simulation files from
+  in their own files. Don't copy `.sch`, `.mag`, `.py` or simulation files from
   here into their repository.
 - If they ask you to "just do it": say in one sentence what they would
   lose, then do the smallest step that unblocks them, show the reasoning,
@@ -119,8 +122,9 @@ results and plot, rather than guessing from the files.
   sessions in `sim/REY_EX/` and screenshots of the schematic and layout
   (`rey_ex_*` in aic2027's `media/`). A change here can make the tutorial
   wrong; check the text and figures in `lectures/lr0_tut1.md` in aic2027.
-- The placement came from `cicpy sch2mag`. Rerunning it overwrites
-  `REY_EX.mag`, routing included.
+- The layout is made by `cicpy sch2mag`: it places the transistors and
+  runs the routes in the sidecar, `REY_EX.py`. Rerunning it overwrites
+  `REY_EX.mag`, so change the sidecar and not the layout.
 - The simulation results under `sim/REY_EX/results/` are committed with
   `git add -f`, because `.gitignore` ignores them. Update them when the
   design changes.
